@@ -1,6 +1,6 @@
 # Meta-Stamp skills
 
-Skills that let an AI agent find content on Meta-Stamp, license it with one paid pull, and keep the receipt with the file: in a folder, or straight on the timeline of the editor you are working in.
+Skills that let an AI agent find content on Meta-Stamp, license it with one paid pull, and keep the receipt with the file: in a folder, or in the editor you are working in.
 
 Each skill is one folder with a `SKILL.md`, in the open [Agent Skills](https://agentskills.io/specification) format. They work in any agent that reads skills (Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor and others) and with any model.
 
@@ -14,16 +14,16 @@ Each skill is one folder with a `SKILL.md`, in the open [Agent Skills](https://a
 | [metastamp-license](licensing/metastamp-license/SKILL.md) | Finds content, licenses it after the user's yes, and saves the file with its receipt beside it. It also hands the song to Final Cut Pro (an FCPXML import), Reaper (a one-run script), Audacity (a label file) or Ableton Live (by hand); those hand-offs haven't been tried in the editors yet. |
 | [metastamp-check-receipt](licensing/metastamp-check-receipt/SKILL.md) | Opens a receipt's public record and checks what the user holds against it. Free. |
 
-### `editors/`: also needs that editor's connector
+### `editors/`: one skill per editor, no extra software needed
 
-| Skill | Where the song goes | Connector it needs |
-| :-- | :-- | :-- |
-| [metastamp-licensed-music-pro-tools](editors/metastamp-licensed-music-pro-tools/SKILL.md) | A new track in the open Avid Pro Tools session | A Pro Tools MCP server with the tools `pro_tools_ready` and `place_licensed_pull` |
-| [metastamp-licensed-music-premiere](editors/metastamp-licensed-music-premiere/SKILL.md) | The open Adobe Premiere Pro sequence | `premiere-metastamp`, with its Premiere plug-in |
-| [metastamp-licensed-music-davinci](editors/metastamp-licensed-music-davinci/SKILL.md) | The open DaVinci Resolve timeline (free Resolve: one click on Workspace > Scripts > Meta-Stamp) | `davinci-metastamp`, with its Resolve menu script |
-| [metastamp-licensed-music-logic](editors/metastamp-licensed-music-logic/SKILL.md) | A ready file and marker words for Logic Pro (Logic cannot be controlled from outside: the user drags it in) | `logic-metastamp` |
+Each one licenses the song like `metastamp-license`, then gets it into that editor. None has been tried in its editor yet.
 
-The editor connectors are not published yet. Until one is, its skill says the command is not loaded and stops before any payment.
+| Skill | How the song gets in |
+| :-- | :-- |
+| [metastamp-licensed-music-pro-tools](editors/metastamp-licensed-music-pro-tools/SKILL.md) | On a new track at session start with a receipt marker. The agent places it if the open-source [protools-mcp](https://github.com/BlueElevatorProductions/protools-mcp) server is connected; otherwise the user imports it and pastes the marker. |
+| [metastamp-licensed-music-premiere](editors/metastamp-licensed-music-premiere/SKILL.md) | The user imports the file onto the sequence and pastes the marker words. |
+| [metastamp-licensed-music-davinci](editors/metastamp-licensed-music-davinci/SKILL.md) | One click on Workspace > Scripts > Meta-Stamp (free or Studio) brings it into a bin with a receipt marker on the clip. The user drags it onto the timeline. |
+| [metastamp-licensed-music-logic](editors/metastamp-licensed-music-logic/SKILL.md) | The user drags the file in and pastes the marker words. Logic can't be controlled from outside. |
 
 ### `in-progress/`: built, not yet tried end to end
 

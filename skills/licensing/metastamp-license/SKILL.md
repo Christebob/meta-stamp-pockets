@@ -9,7 +9,7 @@ license: MIT
 
 Someone needs a song, a clip or a piece of text, licensed, with a receipt. You find it on Meta-Stamp, get their yes, pay for it once, and save it in a folder with the receipt beside it, so the license travels with the file.
 
-If a Meta-Stamp skill for the editor they are working in is installed (Pro Tools, Premiere Pro, DaVinci Resolve, Logic Pro), use that one instead: it puts the song straight onto their timeline. For Final Cut Pro, Reaper, Audacity and Ableton Live, this skill gets the song ready and step 5 hands it over.
+If a Meta-Stamp skill for the editor they are working in is installed (Pro Tools, Premiere Pro, DaVinci Resolve, Logic Pro), use that one instead: it knows that editor's import and marker steps. For Final Cut Pro, Reaper, Audacity and Ableton Live, this skill gets the song ready and step 5 hands it over.
 
 ## What a pull licenses
 
