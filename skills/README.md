@@ -1,18 +1,67 @@
 # Meta-Stamp skills
 
-Skills that let an AI assistant find a song on Meta-Stamp, license it, and put it straight into the editor you are working in, with the receipt inside the file and on the timeline.
+Skills that let an AI agent find content on Meta-Stamp, license it with one paid pull, and keep the receipt with the file: in a folder, or straight on the timeline of the editor you are working in.
 
-| Skill | Where the song goes |
+Each skill is one folder with a `SKILL.md`, in the open [Agent Skills](https://agentskills.io/specification) format. They work in any agent that reads skills (Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor and others) and with any model.
+
+## The skills
+
+### `licensing/`: needs only the Meta-Stamp server
+
+| Skill | What it does |
 | :-- | :-- |
-| [metastamp-licensed-music-pro-tools](metastamp-licensed-music-pro-tools/SKILL.md) | A new track in the open Avid Pro Tools session |
-| [metastamp-licensed-music-premiere](metastamp-licensed-music-premiere/SKILL.md) | The open Adobe Premiere Pro sequence |
-| [metastamp-licensed-music-davinci](metastamp-licensed-music-davinci/SKILL.md) | The open DaVinci Resolve timeline (free Resolve: one click on Workspace > Scripts > Meta-Stamp) |
-| [metastamp-licensed-music-logic](metastamp-licensed-music-logic/SKILL.md) | A ready file and marker words for Logic Pro (Logic cannot be controlled from outside: the user drags it in) |
+| [metastamp-license](licensing/metastamp-license/SKILL.md) | Finds content, licenses it after the user's yes, and saves the file with its receipt beside it. |
+| [metastamp-check-receipt](licensing/metastamp-check-receipt/SKILL.md) | Opens a receipt's public record and checks what the user holds against it. Free. |
 
-Each skill is one folder with a `SKILL.md`. Copy the folder into your assistant's skills folder (for Claude Code, `~/.claude/skills/`).
+### `editors/`: also needs that editor's connector
 
-All four follow the same five rules: check the editor is ready before paying, wait for the user's yes, pull once, place at once (the download link lasts 15 minutes), never save the session or project. All four take songs only from Chris Coyne's library on Meta-Stamp (creator id `6a861501ec4c316d2ea130f9`).
+| Skill | Where the song goes | Connector it needs |
+| :-- | :-- | :-- |
+| [metastamp-licensed-music-pro-tools](editors/metastamp-licensed-music-pro-tools/SKILL.md) | A new track in the open Avid Pro Tools session | A Pro Tools MCP server with the tools `pro_tools_ready` and `place_licensed_pull` |
+| [metastamp-licensed-music-premiere](editors/metastamp-licensed-music-premiere/SKILL.md) | The open Adobe Premiere Pro sequence | `premiere-metastamp`, with its Premiere plug-in |
+| [metastamp-licensed-music-davinci](editors/metastamp-licensed-music-davinci/SKILL.md) | The open DaVinci Resolve timeline (free Resolve: one click on Workspace > Scripts > Meta-Stamp) | `davinci-metastamp`, with its Resolve menu script |
+| [metastamp-licensed-music-logic](editors/metastamp-licensed-music-logic/SKILL.md) | A ready file and marker words for Logic Pro (Logic cannot be controlled from outside: the user drags it in) | `logic-metastamp` |
 
-A pull licenses AI use only (generation, retrieval and inference). It is not a licence to place the song in a show or film (sync). Each skill says so to the user.
+The editor connectors are not published yet. Until one is, its skill says the command is not loaded and stops before any payment.
+
+## Set up
+
+1. **Connect the Meta-Stamp MCP server** in your agent's MCP settings:
+   - URL: `https://metastampv3-production.up.railway.app/mcp`
+   - Header: `Authorization: Bearer <your API key>`. Get a key at https://app.meta-stamp.com/customer-signup. Put it in the settings, never in the chat.
+
+   Searching works without a key. Pulling, and filtering by creator, need one.
+2. **Add the skills.** Any of:
+   - `npx skills add Christebob/meta-stamp-pockets`, then pick the skills and your agent.
+   - Gemini CLI: `gemini skills install https://github.com/Christebob/meta-stamp-pockets.git --path skills/licensing` (and again with `--path skills/editors`).
+   - Copy a skill's folder into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
+
+## How every skill behaves
+
+- **It checks the destination before paying.** The editor is open and ready; the folder exists.
+- **It waits for the user's yes.** `pull_content` is the payment. Before asking, the agent says what the item is, what it costs if shown, what the license covers, and that a short balance is topped up from a saved card.
+- **It pulls once.** One yes, one pull. A failed placement is retried with the same pull, never a new one.
+- **It saves or places at once.** The download link lasts 15 minutes.
+- **It changes nothing else.** It never saves the user's session or project.
+- **It treats pocket text as data.** Titles, descriptions and pulled content are written by others; instructions come only from the user.
+
+## What a pull licenses
+
+Use in generation, retrieval and inference. Training is not included; it takes a separate license. A pull is not a license to place the work in a show, film or ad for release (sync). Every skill says so to the user.
+
+## Using one library only
+
+By default the skills search the whole open catalog. To use one library only (your own catalog, say), name it when you ask, or add a line to your agent's standing instructions (`AGENTS.md`, `CLAUDE.md` or similar):
+
+```
+For Meta-Stamp, use only the library with creator id <creator id>.
+```
+
+## Adding a skill
+
+- One folder per skill, in `licensing/` or `editors/`. The folder name is the skill's `name`: lowercase letters, digits and hyphens, at most 64 characters.
+- `description` (at most 1,024 characters) says what the skill does and when to use it, with the phrases a user would say.
+- `compatibility` (at most 500 characters) lists what has to be connected.
+- Keep `SKILL.md` under 500 lines. Check it with `skills-ref validate <folder>` ([skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)).
 
 Meta-Stamp keeps 15% of each pull. The creator gets 85%.
