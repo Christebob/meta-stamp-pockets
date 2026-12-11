@@ -10,7 +10,8 @@ Each skill is one folder with a `SKILL.md`, in the open [Agent Skills](https://a
 
 | Skill | What it does |
 | :-- | :-- |
-| [metastamp-license](licensing/metastamp-license/SKILL.md) | Finds content, licenses it after the user's yes, and saves the file with its receipt beside it. |
+| [metastamp-setup](licensing/metastamp-setup/SKILL.md) | Connects the agent to Meta-Stamp, with the key kept out of the chat, and checks the key with a free search. |
+| [metastamp-license](licensing/metastamp-license/SKILL.md) | Finds content, licenses it after the user's yes, and saves the file with its receipt beside it. It also hands the song to Final Cut Pro (an FCPXML import), Reaper (a one-run script), Audacity (a label file) or Ableton Live (by hand); those hand-offs haven't been tried in the editors yet. |
 | [metastamp-check-receipt](licensing/metastamp-check-receipt/SKILL.md) | Opens a receipt's public record and checks what the user holds against it. Free. |
 
 ### `editors/`: also needs that editor's connector
@@ -24,6 +25,12 @@ Each skill is one folder with a `SKILL.md`, in the open [Agent Skills](https://a
 
 The editor connectors are not published yet. Until one is, its skill says the command is not loaded and stops before any payment.
 
+### `in-progress/`: built, not yet tried end to end
+
+| Skill | What it does |
+| :-- | :-- |
+| [metastamp-catalog-csv](in-progress/metastamp-catalog-csv/SKILL.md) | For creators: turns a track list (a spreadsheet, a distributor export, tagged files) into the bulk import CSV, from the live template. It copies rights data and never guesses it. |
+
 ## Set up
 
 1. **Connect the Meta-Stamp MCP server** in your agent's MCP settings:
@@ -31,9 +38,10 @@ The editor connectors are not published yet. Until one is, its skill says the co
    - Header: `Authorization: Bearer <your API key>`. Get a key at https://app.meta-stamp.com/customer-signup. Put it in the settings, never in the chat.
 
    Searching works without a key. Pulling, and filtering by creator, need one.
+   Or install `metastamp-setup` first and ask your agent to connect Meta-Stamp.
 2. **Add the skills.** Any of:
    - `npx skills add Christebob/meta-stamp-pockets`, then pick the skills and your agent.
-   - Gemini CLI: `gemini skills install https://github.com/Christebob/meta-stamp-pockets.git --path skills/licensing` (and again with `--path skills/editors`).
+   - Gemini CLI: `gemini skills install https://github.com/Christebob/meta-stamp-pockets.git --path skills/licensing` (and again for `skills/editors` and `skills/in-progress`).
    - Copy a skill's folder into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
 
 ## How every skill behaves
@@ -59,7 +67,7 @@ For Meta-Stamp, use only the library with creator id <creator id>.
 
 ## Adding a skill
 
-- One folder per skill, in `licensing/` or `editors/`. The folder name is the skill's `name`: lowercase letters, digits and hyphens, at most 64 characters.
+- One folder per skill, in `licensing/` or `editors/`; untested skills start in `in-progress/`. The folder name is the skill's `name`: lowercase letters, digits and hyphens, at most 64 characters.
 - `description` (at most 1,024 characters) says what the skill does and when to use it, with the phrases a user would say.
 - `compatibility` (at most 500 characters) lists what has to be connected.
 - Keep `SKILL.md` under 500 lines. Check it with `skills-ref validate <folder>` ([skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)).

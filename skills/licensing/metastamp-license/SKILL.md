@@ -1,6 +1,6 @@
 ---
 name: metastamp-license
-description: Find content on Meta-Stamp, license it with one paid pull after the user says yes, and save it with its receipt beside it. Use when someone asks for licensed music, audio, video or text for AI use ("find me a licensed song about the ocean", "license this pocket", "get me something I can use with a receipt"), asks to pull a Meta-Stamp pocket, or wants the file in a folder rather than in an editor.
+description: Find content on Meta-Stamp, license it with one paid pull after the user says yes, and save it with its receipt beside it. Use when someone asks for licensed music, audio, video or text for AI use ("find me a licensed song about the ocean", "license this pocket", "get me something I can use with a receipt"), asks to pull a Meta-Stamp pocket, or wants it in a folder, or in Final Cut Pro, Reaper, Audacity or Ableton Live.
 compatibility: Needs the Meta-Stamp MCP server (https://metastampv3-production.up.railway.app/mcp) with the user's own API key, and a way to download a file (a fetch tool, or a shell with curl).
 license: MIT
 ---
@@ -9,7 +9,7 @@ license: MIT
 
 Someone needs a song, a clip or a piece of text, licensed, with a receipt. You find it on Meta-Stamp, get their yes, pay for it once, and save it in a folder with the receipt beside it, so the license travels with the file.
 
-If a Meta-Stamp skill for the editor they are working in is installed (Pro Tools, Premiere Pro, DaVinci Resolve, Logic Pro), use that one instead: it puts the song straight onto their timeline.
+If a Meta-Stamp skill for the editor they are working in is installed (Pro Tools, Premiere Pro, DaVinci Resolve, Logic Pro), use that one instead: it puts the song straight onto their timeline. For Final Cut Pro, Reaper, Audacity and Ableton Live, this skill gets the song ready and step 5 hands it over.
 
 ## What a pull licenses
 
@@ -19,7 +19,7 @@ A paid pull licenses use in generation, retrieval and inference. Training is not
 
 The Meta-Stamp MCP server, with the tools `search_pockets`, `list_pockets` and `pull_content`. Pulling needs the user's own API key, set in the server's configuration as a Bearer token (keys: https://app.meta-stamp.com/customer-signup). Never ask for the key in chat.
 
-If `pull_content` is not among your tools, say "The Meta-Stamp server is not connected" and stop.
+If `pull_content` is not among your tools, say "The Meta-Stamp server is not connected", point the user to the `metastamp-setup` skill if it is installed, and stop.
 
 ## The steps
 
@@ -66,9 +66,31 @@ With no `download` in the result, the delivery is the `content` itself: save tex
 
 Then write the receipt beside it, as `<title>.receipt.json`: the whole pull result **without** the `download` object. Keep `receipt` and `content`; `content` lets anyone recompute the receipt's `content_hash` later.
 
+If `ffmpeg` is installed, also write the receipt into the file's comment tag, so it travels with the file. Use only the receipt id and the check link here, never the title: they are the only values safe to put in a shell command.
+
+```sh
+ffmpeg -v error -i "<file>" -c copy -metadata comment="LICENSED (AI use) <receipt_id> CHECK THIS RECEIPT: <verify_url>" "<file stem>.tagged.<ext>" && mv "<file stem>.tagged.<ext>" "<file>"
+```
+
 Done when the file (if any) and its receipt file are both in the folder.
 
-### 5. Say what happened
+### 5. Hand it to their editor (only if they named one)
+
+Every editor gets the same **receipt words**:
+
+- **Marker name:** `LICENSED (AI use): <title>`
+- **Receipt text:** the artist and album (from the pull's metadata, where present), what was paid, the receipt id, the delivered time in UTC, and `CHECK THIS RECEIPT: <verify_url>`.
+
+Then read the file for their editor and follow it:
+
+- Final Cut Pro: [references/final-cut.md](references/final-cut.md)
+- Reaper: [references/reaper.md](references/reaper.md)
+- Audacity: [references/audacity.md](references/audacity.md)
+- Ableton Live: [references/ableton.md](references/ableton.md)
+
+These hand-offs have not been tried in every version of each editor. If a menu or step is not where the file says, tell the user what you expected to find there.
+
+### 6. Say what happened
 
 Two or three lines: where the file and the receipt file are, what was paid (`receipt.amount_paid`), the receipt id, and the check link (`receipt.verify_url`). Anyone can open the check link to see Meta-Stamp's record of the pull.
 
