@@ -110,6 +110,6 @@ Two or three lines: the new track's name (or where the file is, if by hand), the
 
 - The song in `Meta-Stamp Pulls/<date>/`, with `<title>.receipt.json` beside it. With FFmpeg, it's a 24-bit WAV at the session's sample rate that carries the receipt id and the check link in its tags.
 - The song on a new track at session start, and a marker there named `LICENSED (AI use): <title>` whose comment holds the receipt text.
-- Anyone can open the check link to see the receipt: what was paid, the creator's share, and the terms.
+- Anyone can open the check link to see the receipt: what was paid and the terms.
 
 Meta-Stamp keeps 15% of each pull. The creator gets 85%.

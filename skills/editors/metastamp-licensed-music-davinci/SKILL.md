@@ -139,6 +139,6 @@ Two or three lines: where the file is, the marker's name, what was paid, the rec
 - The song in `Meta-Stamp Pulls/<date>/`, with `<title>.receipt.json` beside it. With FFmpeg, it's a 24-bit WAV that carries the receipt id and the check link in its tags.
 - The song in the **Meta-Stamp Licensed** bin, with a green clip marker named `LICENSED (AI use): <title>` whose note holds the receipt text, and the same text in the clip's Comments.
 - Once they drag it in: the song on the timeline, with the marker on it.
-- Anyone can open the check link to see the receipt: what was paid, the creator's share, and the terms.
+- Anyone can open the check link to see the receipt: what was paid and the terms.
 
 Meta-Stamp keeps 15% of each pull. The creator gets 85%.

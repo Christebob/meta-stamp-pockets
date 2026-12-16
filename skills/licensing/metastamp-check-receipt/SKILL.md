@@ -35,7 +35,7 @@ Fetch the check link (a plain GET). It returns JSON. Read:
 - the time, in UTC (`occurred_at`, or `timestamp` on older records)
 - `terms.version` and `terms.url`
 - `content_hash`
-- on newer records, the title, artist, ISRC, and the creator's and platform's shares
+- on newer records, the title, artist and ISRC, and the creator's and platform's shares when filled in (they can be empty)
 
 If the link does not load, or the record is not found, say exactly that.
 
