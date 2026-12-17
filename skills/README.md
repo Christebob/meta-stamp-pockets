@@ -25,11 +25,13 @@ Each one licenses the song like `metastamp-license`, then gets it into that edit
 | [metastamp-licensed-music-davinci](editors/metastamp-licensed-music-davinci/SKILL.md) | One click on Workspace > Scripts > Meta-Stamp (free or Studio) brings it into a bin with a receipt marker on the clip. The user drags it onto the timeline. |
 | [metastamp-licensed-music-logic](editors/metastamp-licensed-music-logic/SKILL.md) | The user drags the file in and pastes the marker words. Logic can't be controlled from outside. |
 
-### `in-progress/`: built, not yet tried end to end
+### `creators/`: for putting a catalog on Meta-Stamp
+
+Nothing here pulls or pays. Not tried end to end yet.
 
 | Skill | What it does |
 | :-- | :-- |
-| [metastamp-catalog-csv](in-progress/metastamp-catalog-csv/SKILL.md) | For creators: turns a track list (a spreadsheet, a distributor export, tagged files) into the bulk import CSV, from the live template. It copies rights data and never guesses it. |
+| [metastamp-catalog-csv](creators/metastamp-catalog-csv/SKILL.md) | For creators: turns a track list (a spreadsheet, a distributor export, tagged files) into the bulk import CSV, from the live template. It copies rights data and never guesses it. |
 
 ## Set up
 
@@ -41,7 +43,7 @@ Each one licenses the song like `metastamp-license`, then gets it into that edit
    Or install `metastamp-setup` first and ask your agent to connect Meta-Stamp.
 2. **Add the skills.** Any of:
    - `npx skills add Christebob/meta-stamp-pockets`, then pick the skills and your agent.
-   - Gemini CLI: `gemini skills install https://github.com/Christebob/meta-stamp-pockets.git --path skills/licensing` (and again for `skills/editors` and `skills/in-progress`).
+   - Gemini CLI: `gemini skills install https://github.com/Christebob/meta-stamp-pockets.git --path skills/licensing` (and again for `skills/editors` and `skills/creators`).
    - Copy a skill's folder into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
 
 ## How every skill behaves
@@ -67,7 +69,7 @@ For Meta-Stamp, use only the library with creator id <creator id>.
 
 ## Adding a skill
 
-- One folder per skill, in `licensing/` or `editors/`; untested skills start in `in-progress/`. The folder name is the skill's `name`: lowercase letters, digits and hyphens, at most 64 characters.
+- One folder per skill, in `licensing/`, `editors/` or `creators/`. Say in this README if it hasn't been tried end to end. The folder name is the skill's `name`: lowercase letters, digits and hyphens, at most 64 characters.
 - `description` (at most 1,024 characters) says what the skill does and when to use it, with the phrases a user would say.
 - `compatibility` (at most 500 characters) lists what has to be connected.
 - Keep `SKILL.md` under 500 lines. Check it with `skills-ref validate <folder>` ([skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)).
